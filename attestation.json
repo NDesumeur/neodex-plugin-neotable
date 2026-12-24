@@ -1,0 +1,9 @@
+{
+  "pluginId": "neodex.neotable",
+  "repo": "NDesumeur/neodex-plugin-neotable",
+  "version": "1.0.0",
+  "sha256": "0e3e44d8cc6b7ce2a902dfc9d9ee5fdac341e590b68d28656dcdef4e5b530f24",
+  "approvedAt": "2026-12-24T18:59:36.474Z",
+  "neobase": ">=4.6.0",
+  "signature": "AAQNVTC+HH50i+ifjM57lVp5BPEHfMMZKiJ/weIoiw3xFEW1vcLB9NvQp1bWtEU0DTrkGKXv0BVjhG8hb5kkBg=="
+}
