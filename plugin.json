@@ -1,0 +1,196 @@
+{
+  "id": "neodex.neotable",
+  "name": "NeoTable",
+  "version": "1.0.0",
+  "author": "NDesumeur",
+  "description": "37 jeux de société en pixel art, contre l’ordinateur, à plusieurs sur le même PC ou entre amis. Un seul salon pour tous les jeux : ouvre-le, donne le code, et enchaînez les parties jusqu’à 8. Stratégie : Échecs, Dames, Puissance 4, Reversi, Gomoku, Go, Hex, Moulin, Awalé, Dames chinoises, Bousculade, Bataille navale, Couloirs, Shogi, Conquête. Dés et parcours : Backgammon, Petits chevaux, Serpents et échelles, Yams, Dix mille, Dés menteurs, Le Grand Quartier, Dominos, Paires. Cartes : Réussite, Président, Dame de pique, Belote, Huit américain, Menteur, Rami, Tarot, Poker avec des jetons pour de faux. Ambiance, entre amis : Dessine et devine, Téléphone dessiné, Le mot interdit, L’intrus. Chaque jeu a son décor. Chaque jeu a ses adversaires, classés par Elo du débutant au plus fort, et ton propre Elo suit tes parties. L’ordinateur prend aussi les places libres. Si l’hôte part, la partie continue. Ta partie contre l’ordinateur est gardée, et ta progression est synchronisée.",
+  "icon": "icon.png",
+  "entry": "index.js",
+  "view": "neotable",
+  "neobase": ">=4.6.0",
+  "type": "app",
+  "category": "Jeux",
+  "compatibility": [
+    "windows",
+    "linux"
+  ],
+  "syncMode": "progression",
+  "syncInfo": "Victoires, réglages, parties en cours contre l’ordinateur.",
+  "mobile": false,
+  "system": false,
+  "dependencies": {},
+  "sdk": "2.1.0",
+  "remplace": [
+    "neodex.echecs",
+    "neodex.dames",
+    "neodex.puissance4",
+    "neodex.reversi",
+    "neodex.reussite",
+    "neodex.yams",
+    "neodex.flotte",
+    "neodex.bousculade"
+  ],
+  "permissions": [
+    "storage",
+    "files",
+    "rooms"
+  ],
+  "succes": [
+    {
+      "id": "premiere",
+      "nom": "On s’assoit",
+      "texte": "Finir une première partie"
+    },
+    {
+      "id": "victoire",
+      "nom": "Première victoire",
+      "texte": "Gagner une partie"
+    },
+    {
+      "id": "dix",
+      "nom": "Bon joueur",
+      "texte": "Gagner 10 parties"
+    },
+    {
+      "id": "cinquante",
+      "nom": "Habitué du club",
+      "texte": "Gagner 50 parties"
+    },
+    {
+      "id": "deuxcents",
+      "nom": "Champion du quartier",
+      "texte": "Gagner 200 parties"
+    },
+    {
+      "id": "cinq",
+      "nom": "Curieux",
+      "texte": "Jouer à 5 jeux différents"
+    },
+    {
+      "id": "quinze",
+      "nom": "Toute la soirée",
+      "texte": "Jouer à 15 jeux différents"
+    },
+    {
+      "id": "tout",
+      "nom": "Ludothécaire",
+      "texte": "Jouer à 33 jeux différents"
+    },
+    {
+      "id": "gagnetout",
+      "nom": "Touche-à-tout",
+      "texte": "Gagner à 15 jeux différents"
+    },
+    {
+      "id": "maitre",
+      "nom": "Maître des jeux",
+      "texte": "Gagner à 33 jeux différents"
+    },
+    {
+      "id": "dur1",
+      "nom": "Adversaire sérieux",
+      "texte": "Battre l’adversaire le plus fort d’un jeu"
+    },
+    {
+      "id": "dur10",
+      "nom": "Rien ne t’arrête",
+      "texte": "Battre l’adversaire le plus fort à 10 jeux différents"
+    },
+    {
+      "id": "pions",
+      "nom": "Stratège",
+      "texte": "Gagner aux 15 jeux de stratégie"
+    },
+    {
+      "id": "des",
+      "nom": "La main chaude",
+      "texte": "Gagner aux 9 jeux de dés et de parcours"
+    },
+    {
+      "id": "cartes",
+      "nom": "Cartes en main",
+      "texte": "Gagner aux 9 jeux de cartes"
+    },
+    {
+      "id": "mat",
+      "nom": "Échec et mat",
+      "texte": "Gagner aux Échecs contre l’adversaire le plus fort"
+    },
+    {
+      "id": "go",
+      "nom": "Le grand terrain",
+      "texte": "Gagner au Go contre l’adversaire le plus fort"
+    },
+    {
+      "id": "reussite",
+      "nom": "Tout est rangé",
+      "texte": "Finir une Réussite"
+    },
+    {
+      "id": "tapis",
+      "nom": "Tout le tapis",
+      "texte": "Gagner au Poker"
+    },
+    {
+      "id": "belote",
+      "nom": "Dix de der",
+      "texte": "Gagner à la Belote"
+    },
+    {
+      "id": "yams",
+      "nom": "Yams !",
+      "texte": "Marquer 250 points au Yams"
+    },
+    {
+      "id": "ami",
+      "nom": "On joue ensemble",
+      "texte": "Finir une partie entre amis"
+    },
+    {
+      "id": "ami10",
+      "nom": "Soirée jeux",
+      "texte": "Finir 10 parties entre amis"
+    },
+    {
+      "id": "ami50",
+      "nom": "La bande",
+      "texte": "Finir 50 parties entre amis"
+    },
+    {
+      "id": "amig",
+      "nom": "Sans pitié",
+      "texte": "Gagner 10 parties entre amis"
+    },
+    {
+      "id": "quatre",
+      "nom": "Grande tablée",
+      "texte": "Finir une partie à quatre amis ou plus"
+    },
+    {
+      "id": "huit",
+      "nom": "Table complète",
+      "texte": "Finir une partie à huit amis"
+    },
+    {
+      "id": "varie",
+      "nom": "Tout le monde choisit",
+      "texte": "Jouer à 8 jeux différents entre amis"
+    }
+  ],
+  "records": [
+    {
+      "id": "victoires",
+      "nom": "Parties gagnées",
+      "sens": "haut",
+      "format": "nombre",
+      "mondial": true
+    },
+    {
+      "id": "amis",
+      "nom": "Parties gagnées entre amis",
+      "sens": "haut",
+      "format": "nombre",
+      "mondial": true
+    }
+  ]
+}

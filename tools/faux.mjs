@@ -1,0 +1,15 @@
+// un faux serveur de salons pour les tests : le même comportement que le vrai, 8 places, un nouvel hôte quand l'hôte part, 16 Ko par message
+export const salons = {}, compte = { octets: 0, messages: 0, plusGros: 0 }, attend = ms => new Promise(r => setTimeout(r, ms)); let uid = 0;
+// SALLE=ws://127.0.0.1:8787 : les mêmes tests à travers le vrai serveur lancé ici (wrangler dev --local dans neodex-serveur), avec les règles de web/plugins.js de NeoDex
+const URL_ = process.env.SALLE; let der = '';
+function ctxVrai() {
+  let ws = null, f = null; const entre = (code, nom) => new Promise((ok, ko) => { const s = ws = new WebSocket(URL_ + '/v1/salle/' + code + '/ws?nom=' + encodeURIComponent(nom) + '&jeu=neodex.neotable'); let la = false; s.onmessage = e => { if (e.data === 'pong') return; const m = JSON.parse(e.data); if (m.t === 'bienvenue' && !la) { la = true; return ok({ code, id: m.id, host: !!m.host, joueurs: m.joueurs || [] }); } f?.(m); }; s.onclose = () => { if (!la) ko(new Error('partie introuvable ou pleine')); else if (ws === s) f?.({ t: 'fin' }); }; });
+  return { room: { create: n => entre(der = 'T' + Math.random().toString(36).slice(2, 7).toUpperCase().replace(/[^A-Z0-9]/g, 'X').padEnd(5, 'X'), n), join: (c, n) => entre(c === 'AAAA' ? der : c, n), on: g => { f = g; }, leave: async () => { const s = ws; ws = null; s?.close(1000); },
+    send: async (data, to) => { const s = JSON.stringify({ data, to }); compte.octets += s.length; compte.messages++; compte.plusGros = Math.max(compte.plusGros, s.length); if (s.length > 16000) throw new Error('message trop long'); if (ws?.readyState !== 1) throw new Error('pas dans une partie'); ws.send(s); } } };
+}
+export function ctxFaux() {  if (URL_) return ctxVrai();  // le même comportement que le vrai serveur : 8 places, un nouvel hôte quand l'hôte part, 16 Ko par message
+  let R = null, moi = null, f = null; const env = (p, e) => setTimeout(() => p.f?.(structuredClone(e)), 1), pars = () => { if (!R) return; const r = R; r.p = r.p.filter(x => x !== moi); R = null; if (moi.host && r.p[0]) r.p[0].host = true; for (const p of r.p) env(p, { t: 'part', id: moi.id, hote: r.p[0].id }); };
+  const entre = (r, n) => { R = r; moi = { id: 'j' + ++uid, name: n, host: !r.p.length, f: e => f?.(e) }; const L = r.p.map(({ id, name, host }) => ({ id, name, host })); for (const p of r.p) env(p, { t: 'arrive', id: moi.id, name: n, host: false }); r.p.push(moi); return { code: r.code, id: moi.id, host: moi.host, joueurs: L }; };
+  return { room: { create: async n => entre(salons.AAAA = { code: 'AAAA', p: [] }, n), join: async (c, n) => { if (salons[c].p.length >= 8) throw new Error('plein'); return entre(salons[c], n); }, on: g => { f = g; }, leave: async () => pars(),
+    send: async (d, a) => { const s = JSON.stringify(d); if (s.length > 16384) throw new Error('trop gros : ' + s.length); compte.octets += s.length; compte.messages++; compte.plusGros = Math.max(compte.plusGros, s.length); if (R) for (const p of R.p) if (p !== moi && (!a || p.id === a)) env(p, { t: 'msg', from: moi.id, data: d }); } }, pars };
+}
